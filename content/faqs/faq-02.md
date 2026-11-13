@@ -1,6 +1,6 @@
 ---
 id: faq-02
-order: 2
+order: 12
 question: "What are course durations, batch timings and fees?"
 topic: skill-academy
 published: true

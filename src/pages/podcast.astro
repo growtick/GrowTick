@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { podcastEpisodes, site, whatsappChatHref } from '../config/site';
+import { breadcrumbs } from '../lib/schema';
+
+const languages = ['English', 'ಕನ್ನಡ · Kannada', 'हिन्दी · Hindi'];
+const topics = ['Career choices', 'Skills that pay off', 'Setbacks & lessons', 'Starting up', 'Family business', 'Ideas that move forward'];
+---
+<Base
+  title="The Growtick Podcast — growth stories from Chickpet, {city}"
+  description="The Growtick Podcast brings students, entrepreneurs and working professionals from {city} together to talk about careers, skills, setbacks and lessons — in English, Kannada and Hindi."
+  jsonLd={[breadcrumbs(Astro.site!, [{ name: 'Home', path: '/' }, { name: 'Podcast', path: '/podcast' }])]}
+  waTopic="the Growtick Podcast"
+>
+  <div class="wrap page-head">
+    <p class="overline">The Growtick Podcast</p>
+    <h1>Every growth story starts with a conversation.</h1>
+  </div>
+
+  <section class="wrap pod" aria-label="About the podcast">
+    <div class="pod__card">
+      <span class="pod__ico" aria-hidden="true"><Icon name="mic" /></span>
+      <p class="lead">The Growtick Podcast brings students, entrepreneurs and working professionals together to talk about career choices, skills, setbacks, ideas and lessons learned along the way.</p>
+      <ul class="tags" role="list" aria-label="Languages">
+        {languages.map((l) => <li lang={l.startsWith('ಕ') ? 'kn' : l.startsWith('ह') ? 'hi' : 'en'}>{l}</li>)}
+      </ul>
+      <div class="btn-row">
+        <a class="btn" href="/contact?service=podcast-collaboration#enquiry" data-track="enquire" data-label="podcast-guest">Suggest a podcast guest <Icon name="external" /></a>
+        <a class="btn btn--ghost" href={whatsappChatHref('the Growtick Podcast')} target="_blank" rel="noopener" data-track="whatsapp" data-label="podcast"><Icon name="whatsapp" /> WhatsApp</a>
+      </div>
+    </div>
+    <div>
+      <h2 class="h3">What we talk about</h2>
+      <ul class="topics" role="list">
+        {topics.map((t) => <li><Icon name="chat" /> {t}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="ep-h">
+    <h2 id="ep-h">Episodes</h2>
+    {podcastEpisodes.length > 0 ? (
+      <ul class="eps" role="list">
+        {podcastEpisodes.map((e) => (
+          <li><a class="ep" href={e.url} target="_blank" rel="noopener"><Icon name="play" /><span><strong>{e.title}</strong>{(e.guest || e.language) && <span class="muted"> {[e.guest, e.language].filter(Boolean).join(' · ')}</span>}</span></a></li>
+        ))}
+      </ul>
+    ) : (
+      <p class="muted">First episodes are on the way. Follow <a href={site.instagramUrl} target="_blank" rel="noopener" data-track="instagram" data-label="podcast">@{site.instagramHandle}</a> on Instagram to hear when they’re out — or suggest a guest you’d like to hear from.</p>
+    )}
+  </section>
+</Base>
+
+<style>
+  .pod { display: grid; gap: 2rem; padding-bottom: 1rem; }
+  @media (min-width: 900px) { .pod { grid-template-columns: 1.4fr 1fr; align-items: start; } }
+  .pod__card { padding: clamp(1.25rem, 4vw, 2.25rem); border-radius: 24px; border: 1px solid var(--border); background: linear-gradient(120deg, var(--surface-alt), var(--surface)); box-shadow: var(--shadow); }
+  .pod__ico { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 16px; background: var(--grad); color: #fff; margin-bottom: 1rem; }
+  .pod__ico :global(svg) { width: 28px; height: 28px; }
+  .tags { list-style: none; margin: 0 0 1.5rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .tags li { padding: 0.45rem 0.9rem; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-alt); font-size: 0.85rem; font-weight: 700; }
+  .h3 { font-size: 1.2rem; }
+  .topics { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+  .topics li { display: flex; align-items: center; gap: 0.6rem; padding: 0.7rem 0.9rem; border-radius: 14px; background: var(--surface); font-weight: 600; }
+  .topics :global(svg) { color: var(--brand); }
+  .eps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+  .ep { display: flex; gap: 0.8rem; align-items: center; padding: 0.9rem 1rem; border-radius: 14px; border: 1px solid var(--border); color: var(--text); text-decoration: none; }
+  .ep:hover { background: var(--surface); }
+  .ep :global(svg) { color: var(--brand); }
+</style>

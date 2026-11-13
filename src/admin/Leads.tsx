@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
 import { fmtDate, type Ctx } from './types';
+import { extraLeadOptions } from '../config/site';
 
 const STATUSES = ['new', 'contacted', 'converted', 'closed'] as const;
 type Status = (typeof STATUSES)[number];
@@ -18,7 +19,8 @@ export function Leads({ ctx }: { ctx: Ctx }) {
   const [to, setTo] = useState('');
   const [err, setErr] = useState('');
   const [loading, setLoading] = useState(true);
-  const title = (slug: string) => (slug === 'other' ? 'Other' : services.find((s) => s.slug === slug)?.title ?? slug);
+  const title = (slug: string) =>
+    slug === 'other' ? 'Other' : services.find((s) => s.slug === slug)?.title ?? extraLeadOptions.find((o) => o.value === slug)?.label ?? slug;
 
   async function load() {
     setLoading(true);
@@ -68,6 +70,7 @@ export function Leads({ ctx }: { ctx: Ctx }) {
         <label>Service
           <select value={service} onChange={(e) => setService(e.currentTarget.value)}>
             <option value="">All services</option>
+            {extraLeadOptions.map((o) => <option value={o.value}>{o.label}</option>)}
             {services.map((s) => <option value={s.slug}>{String(s.number).padStart(2, '0')} · {s.title}</option>)}
             <option value="other">Other</option>
           </select>

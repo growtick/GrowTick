@@ -7,18 +7,19 @@ import { cleanPath } from '../lib/content';
 const path = cleanPath(Astro.url.pathname);
 const links = [
   { href: '/', label: 'Home' },
-  { href: '/services', label: 'Services', sub: true },
-  { href: '/academy', label: 'Skill Academy' },
-  { href: '/testimonials', label: 'Testimonials' },
-  { href: '/faq', label: 'FAQ' },
   { href: '/about', label: 'About' },
+  { href: '/services', label: 'Services', sub: true },
+  { href: '/academy', label: 'Academy' },
+  { href: '/podcast', label: 'Podcast' },
+  { href: '/faq', label: 'FAQ' },
+  { href: '/testimonials', label: 'Testimonials' },
   { href: '/contact', label: 'Contact' },
 ];
 const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 ---
 <header class="hdr">
   <div class="wrap hdr__in">
-    <a href="/" class="hdr__brand" aria-label="Growtick home"><Logo size="sm" /></a>
+    <a href="/" class="hdr__brand" aria-label="Growtick home"><Logo height={30} animate /></a>
 
     <nav class="nav" id="site-nav" aria-label="Main">
       <ul class="nav__list">
@@ -40,6 +41,7 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
             )}
           </li>
         ))}
+        <li class="nav__cta"><a class="btn" href="/contact#enquiry">Start a conversation <Icon name="external" /></a></li>
       </ul>
     </nav>
 
@@ -47,9 +49,10 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
       <button class="iconbtn" type="button" id="theme-toggle" aria-label="Dark mode" aria-pressed="false">
         <Icon name="moon" class="icon theme-moon" /><Icon name="sun" class="icon theme-sun" />
       </button>
-      <a class="btn btn--sm" href={telHref} data-track="call" data-label="header" aria-label={`Call ${site.phoneDisplay}`}>
+      <a class="btn btn--sm hdr__call" href={telHref} data-track="call" data-label="header" aria-label={`Call ${site.phoneDisplay}`}>
         <Icon name="phone" /><span>Call</span>
       </a>
+      <a class="btn btn--sm hdr__cta" href="/contact#enquiry">Start a conversation <Icon name="external" /></a>
       <button class="iconbtn menu-btn" type="button" id="menu-toggle" aria-expanded="false" aria-controls="site-nav">
         <Icon name="menu" class="icon menu-open" /><Icon name="close" class="icon menu-close" /><span class="sr-only">Menu</span>
       </button>
@@ -60,8 +63,11 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
 <style>
   /* Solid background: backdrop-filter would trap the fixed mobile menu inside the header. */
   .hdr { position: sticky; top: 0; z-index: 40; background: var(--bg); border-bottom: 1px solid var(--border); }
-  .hdr__in { display: flex; align-items: center; gap: 1rem; min-height: 64px; }
-  .hdr__brand { text-decoration: none; display: inline-flex; min-height: 44px; align-items: center; }
+  .hdr__in { display: flex; align-items: center; gap: 1rem; min-height: 68px; }
+  .hdr__brand { text-decoration: none; display: inline-flex; min-height: 44px; align-items: center; flex: none; }
+  .hdr__cta { display: none; }
+  .nav__cta { padding-top: 1.25rem; border: 0; }
+  .nav__cta .btn { width: 100%; }
   .hdr__actions { margin-left: auto; display: flex; align-items: center; gap: 0.5rem; }
   .iconbtn { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--heading); cursor: pointer; }
   :global(.theme-sun), :global([data-theme='dark'] .theme-moon) { display: none; }
@@ -70,12 +76,12 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
   :global(.nav-open .menu-close) { display: block; }
 
   /* Mobile: full-screen menu */
-  .nav { position: fixed; inset: 64px 0 0; background: var(--bg); padding: 1rem var(--gutter) 2rem; overflow-y: auto; display: none; }
+  .nav { position: fixed; inset: 68px 0 0; background: var(--bg); padding: 1rem var(--gutter) 2rem; overflow-y: auto; display: none; }
   :global(.nav-open) .nav { display: block; }
   :global(.nav-open) { overflow: hidden; }
   .nav__list, .nav__sub { list-style: none; margin: 0; padding: 0; }
   .nav__item { display: flex; flex-wrap: wrap; align-items: center; border-bottom: 1px solid var(--border); }
-  .nav__link { flex: 1; display: flex; align-items: center; min-height: 56px; font: 500 1.25rem var(--font-display); color: var(--heading); text-decoration: none; }
+  .nav__link { flex: 1; display: flex; align-items: center; min-height: 56px; font: 700 1.2rem var(--font-display); letter-spacing: -0.01em; color: var(--heading); text-decoration: none; }
   .nav__link[aria-current='page'] { color: var(--brand-text); }
   .nav__subtoggle { width: 44px; height: 44px; border: 0; background: none; color: var(--heading); cursor: pointer; display: grid; place-items: center; }
   .nav__subtoggle[aria-expanded='true'] :global(svg) { transform: rotate(180deg); }
@@ -85,16 +91,18 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
   .nav__sub :global(svg) { color: var(--brand); }
 
   @media (min-width: 1024px) {
-    .menu-btn { display: none; }
+    .menu-btn, .nav__cta { display: none; }
     .nav { position: static; display: block; padding: 0; background: none; overflow: visible; }
     .nav__list { display: flex; gap: 0.25rem; }
     .nav__item { border: 0; position: relative; flex-wrap: nowrap; }
-    .nav__link { min-height: 44px; padding: 0 0.6rem; font-size: 0.95rem; }
+    .nav__link { min-height: 44px; padding: 0 0.5rem; font-size: 0.85rem; color: var(--muted); }
+    .nav__link:hover, .nav__link[aria-current='page'] { color: var(--brand-text); }
     .nav__subtoggle { width: 28px; margin-left: -0.5rem; }
     .nav__sub { position: absolute; top: 100%; left: 0; min-width: 15rem; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow); padding: 0.5rem; }
     .has-sub:hover .nav__sub, .has-sub:focus-within .nav__sub { display: block; }
     .nav__sub a { padding: 0 0.6rem; border-radius: 8px; }
     .nav__sub a:hover { background: var(--surface); }
   }
+  @media (min-width: 1280px) { .hdr__cta { display: inline-flex; } .hdr__call { display: none; } }
   @media (max-width: 380px) { .hdr__actions .btn span { display: none; } }
 </style>

@@ -38,7 +38,8 @@ No accounts are needed for local work. Without Supabase, the form validates but 
 | `npm run check:budgets -- --strict` | Also fails on launch blockers (placeholders, sample reviews, < 3 testimonials) |
 | `npm run seed` | Load `content/*.md` into Supabase (first setup / disaster recovery) |
 | `npm run export:md` | Export Supabase content back into `content/*.md` |
-| `node scripts/build-favicons.mjs` | Re-generate favicons + share image after replacing the logo |
+| `node scripts/build-brand.mjs` | Re-generate logo files, favicons, share image and `brand-kit/` profile pictures from `logo.jpg` |
+| `node scripts/build-poster.mjs` | Re-render the GST course image from `GROWTICK_GST_Compliance_Poster.html` (needs Chrome or Edge) |
 | `node scripts/build-icons.mjs` | Re-generate the icon sprite |
 
 ## Where things live
@@ -49,7 +50,7 @@ content/                  ← services, FAQs, testimonials, About page (Markdown
 src/pages/                ← public pages; services/[slug].astro is the 19-page template
 src/pages/api/            ← lead.ts (form), event.ts (click counts), publish.ts, admin/users.ts
 src/pages/[admin].astro   ← admin panel at /<ADMIN_PATH>; UI in src/admin/
-src/components/           ← Carousel (home + testimonials), ContactForm, Logo (animated), …
+src/components/           ← Carousel (home + testimonials), Ticker (floating points), ContactForm, Logo, TeamCard, …
 supabase/migrations/      ← database schema, row-level security, activity log triggers
 public/_headers           ← HSTS, X-Frame-Options, Referrer-Policy, … (CSP is a per-page meta tag)
 ```
@@ -60,10 +61,12 @@ public/_headers           ← HSTS, X-Frame-Options, Referrer-Policy, … (CSP i
 course durations/batches in `src/pages/academy.astro`, and the privacy notice review.
 `npm run check:budgets -- --strict` lists everything still open.
 
-**Brand assets are placeholders**: the logo/“G” mark (`src/components/Logo.astro`, `public/favicon.svg`,
-`scripts/build-favicons.mjs`) and the hero illustration (`src/components/HeroArt.astro`). Swap in the real
-SVGs, keep the same width/height, then run `node scripts/build-favicons.mjs`. Colours in
-`src/styles/global.css` are the PRD's approximate values — confirm against the brochure files.
+**Brand (PRD 2)**: the final logo is `logo.jpg`; `node scripts/build-brand.mjs` cuts it into
+`public/brand/` (light + white versions), favicons, `og-default.png` and `brand-kit/` profile pictures.
+If a vector logo arrives, save it over the WebP files at the same aspect ratio. Theme colours (purple,
+from `RefereceForPRD_2THEME.html`) and the Inter font live in `src/styles/global.css`. Team photos go in
+`public/team/<slug>.webp`; ticker items, team, podcast episodes, map and Google Business links are in
+`src/config/site.ts`.
 
 ---
 

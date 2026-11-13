@@ -1,6 +1,6 @@
 ---
 id: faq-05
-order: 5
+order: 15
 question: "How long does Google Business Profile verification take?"
 topic: web-digital
 published: true

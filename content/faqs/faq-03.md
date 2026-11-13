@@ -1,6 +1,6 @@
 ---
 id: faq-03
-order: 3
+order: 13
 question: "What does the ₹400–900 website hosting include, and for what period?"
 topic: web-digital
 published: true

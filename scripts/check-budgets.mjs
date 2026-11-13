@@ -77,6 +77,20 @@ const sections = (mainHtml.match(/<section\b/g) ?? []).length;
 if (sections !== 3) fail(`Home page must have exactly 3 sections (hero, services, contact); found ${sections}`);
 if (!/data-carousel/.test(homeHtml)) fail('Home page carousel missing');
 
+// ---- PRD 2: final logo everywhere, floating points, GST course, podcast
+if (!/data-ticker/.test(mainHtml)) fail('Home hero: floating points (ticker) missing');
+if (/\/brand\/logo-/.test(mainHtml.slice(0, mainHtml.indexOf('</section>')))) fail('Home hero must not repeat the logo');
+for (const f of ['brand/logo-wordmark-light.webp', 'brand/logo-wordmark-dark.webp', 'brand/logo-lockup-dark.webp', 'og-default.png', 'favicon.svg', 'academy/gst-poster-640.webp']) {
+  if (!existsSync(join(ROOT, f))) fail(`Missing asset: ${f}`);
+}
+for (const p of pages) {
+  const html = readFileSync(p, 'utf8');
+  if (/logo__g|M37\.5 15\.5A16 16/.test(html)) fail(`${rel(p)}: old "G" logo still present`);
+}
+const academyHtml = readFileSync(join(ROOT, 'academy.html'), 'utf8');
+if (!/id="gst-course"/.test(academyHtml) || !/service=gst-compliance-course/.test(academyHtml)) fail('Academy: GST course card / Enrol Now missing');
+if (!existsSync(join(ROOT, 'podcast.html'))) fail('Podcast page missing');
+
 // ---- SEO / a11y basics on every indexable page
 const titles = new Map(), descs = new Map();
 for (const p of pages) {

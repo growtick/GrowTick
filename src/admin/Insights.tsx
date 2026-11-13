@@ -2,7 +2,7 @@ import { useEffect, useState } from 'preact/hooks';
 import type { Ctx } from './types';
 
 const LABELS: Record<string, string> = {
-  call: 'Call taps', whatsapp: 'WhatsApp taps', form_submit: 'Form enquiries', enquire: '“Enquire” clicks', share: 'WhatsApp shares', instagram: 'Instagram clicks',
+  call: 'Call taps', whatsapp: 'WhatsApp taps', form_submit: 'Form enquiries', enquire: '“Enquire” clicks', share: 'WhatsApp shares', instagram: 'Instagram clicks', gbp: 'Google Business clicks', enrol: 'GST “Enrol Now” clicks', ticker: 'Floating-point clicks', whatsapp_alert: 'Enquiries sent on WhatsApp',
 };
 
 /** Conversion counts for the last 30 days (PRD success metric: 3%+ of visitors convert). */

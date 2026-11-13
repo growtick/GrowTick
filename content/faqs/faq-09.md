@@ -1,6 +1,6 @@
 ---
 id: faq-09
-order: 9
+order: 19
 question: "Do you serve businesses outside our city?"
 topic: general
 published: true

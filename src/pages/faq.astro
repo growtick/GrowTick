@@ -9,13 +9,14 @@ import { whatsappChatHref } from '../config/site';
 const faqs = await getFaqs();
 ---
 <Base
-  title="FAQ — courses, website hosting, GST notices, trademarks"
-  description="Answers about Growtick courses and certificates, website hosting, Google Business Profile, GST notices, trademark registration, printing and gifting."
+  title="FAQ — courses, GST, website hosting & trademarks in {city}"
+  description="Answers about Growtick Academy courses in {city}, getting started, website hosting, Google Business Profile, GST notices, trademark registration, printing and gifting."
   jsonLd={[faqPage(faqs.map((f) => ({ q: f.data.question, a: f.body ?? '' })))]}
 >
   <div class="wrap page-head">
-    <p class="overline">FAQ</p>
-    <h1>Frequently asked questions</h1>
+    <p class="overline">A few helpful answers</p>
+    <h1>Good to know before you begin.</h1>
+    <p class="lead">Not sure where to start? Here are a few quick pointers. If you have a specific requirement, send us an enquiry.</p>
   </div>
   <div class="wrap section pt-0">
     <div class="prose prose--wide"><Accordion faqs={faqs} /></div>

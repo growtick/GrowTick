@@ -8,6 +8,7 @@ const map = {
   sparkle: 'sparkles', play: 'play', palette: 'palette', box: 'package', receipt: 'receipt', shield: 'shield-check',
   phone: 'phone', share: 'share-2', prev: 'chevron-left', next: 'chevron-right', down: 'chevron-down',
   sun: 'sun', moon: 'moon', menu: 'menu', close: 'x', star: 'star', arrow: 'arrow-right', chat: 'message-circle',
+  mic: 'mic', external: 'arrow-up-right', check: 'check', award: 'award', book: 'book-open', users: 'users', mail: 'mail',
 };
 const custom = {
   instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/>',

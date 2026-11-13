@@ -2,12 +2,16 @@
 // Shown after a no-JavaScript form submission succeeds.
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import { whatsappChatHref } from '../config/site';
 ---
 <Base title="Thank you" description="We've received your enquiry." noindex>
   <div class="wrap page-head pb-xl">
     <p class="overline">Enquiry sent</p>
     <h1>Thank you!</h1>
-    <p class="lead">We’ve received your enquiry and will call you back soon.</p>
-    <a class="btn" href="/services"><Icon name="arrow" /> Back to services</a>
+    <p class="lead">Your enquiry is saved and our team has been emailed. We’ll call you back soon — or send it on WhatsApp for a faster reply.</p>
+    <div class="btn-row">
+      <a class="btn" href={whatsappChatHref('the enquiry I just sent on your website')} target="_blank" rel="noopener" data-track="whatsapp_alert" data-label="thanks"><Icon name="whatsapp" /> Send on WhatsApp</a>
+      <a class="btn btn--ghost" href="/services"><Icon name="arrow" /> Back to services</a>
+    </div>
   </div>
 </Base>

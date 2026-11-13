@@ -9,6 +9,7 @@ import { TURNSTILE_SECRET_KEY, TURNSTILE_HOSTNAMES, IP_HASH_SALT } from 'astro:e
 import { sanitizeLead, validateLead } from '../../lib/lead';
 import { serviceDb, json, sameOrigin, sha256, clientIp } from '../../lib/server/db';
 import { sendEmail, reportError } from '../../lib/server/notify';
+import { extraLeadOptions } from '../../config/site';
 
 export const prerender = false;
 
@@ -60,7 +61,8 @@ export const POST: APIRoute = async ({ request, clientAddress, redirect }) => {
   // Honeypot filled → a bot. Pretend success, save nothing.
   if (String(raw.website ?? '').trim()) return ok();
 
-  const services = (await getCollection('services')).map((s) => s.data.slug);
+  const serviceEntries = await getCollection('services');
+  const services = [...serviceEntries.map((s) => s.data.slug), ...extraLeadOptions.map((o) => o.value)];
   const lead = sanitizeLead(raw);
   const errors = validateLead(lead, services);
   if (Object.keys(errors).length) return fail(400, { error: 'invalid', errors });
@@ -101,7 +103,9 @@ export const POST: APIRoute = async ({ request, clientAddress, redirect }) => {
       .single();
     if (error) throw error;
 
-    const serviceTitle = lead.service === 'other' ? 'Other' : (await getCollection('services')).find((s) => s.data.slug === lead.service)?.data.title ?? lead.service;
+    const serviceTitle = lead.service === 'other'
+      ? 'Other'
+      : serviceEntries.find((s) => s.data.slug === lead.service)?.data.title ?? extraLeadOptions.find((o) => o.value === lead.service)?.label ?? lead.service;
     const sent = await sendEmail(
       `New enquiry: ${serviceTitle} — ${lead.name}`,
       [

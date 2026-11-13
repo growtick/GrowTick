@@ -1,6 +1,6 @@
 ---
 id: faq-06
-order: 6
+order: 16
 question: "Can you reply to a GST notice I already received?"
 topic: tech-finance
 published: true

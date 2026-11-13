@@ -3,7 +3,7 @@ import type { APIRoute } from 'astro';
 import { serviceDb, sameOrigin } from '../../lib/server/db';
 
 export const prerender = false;
-const ALLOWED = new Set(['call', 'whatsapp', 'share', 'enquire', 'instagram', 'form_submit']);
+const ALLOWED = new Set(['call', 'whatsapp', 'share', 'enquire', 'instagram', 'form_submit', 'gbp', 'enrol', 'ticker', 'whatsapp_alert']);
 
 export const POST: APIRoute = async ({ request }) => {
   const done = new Response(null, { status: 204 });

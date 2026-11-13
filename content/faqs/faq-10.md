@@ -1,6 +1,6 @@
 ---
 id: faq-10
-order: 10
+order: 20
 question: "How do I get the complimentary festive greetings?"
 topic: creative-b2b
 published: true

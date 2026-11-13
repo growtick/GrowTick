@@ -4,14 +4,14 @@ import Carousel from '../components/Carousel.astro';
 import TestimonialCard from '../components/TestimonialCard.astro';
 import Icon from '../components/Icon.astro';
 import { getTestimonials, getServices } from '../lib/content';
-import { whatsappChatHref } from '../config/site';
+import { site, whatsappChatHref } from '../config/site';
 
 const items = await getTestimonials();
 const titles = new Map((await getServices()).map((s) => [s.data.slug, s.data.title]));
 ---
 <Base
   title="Testimonials — what Growtick students and clients say"
-  description="Reviews from Growtick Skill Academy students and business clients in {city}."
+  description="Real reviews from Growtick Academy students and business clients in Chickpet, {city}."
 >
   <div class="wrap page-head">
     <p class="overline">Testimonials</p>
@@ -35,10 +35,11 @@ const titles = new Map((await getServices()).map((s) => [s.data.slug, s.data.tit
   ) : (
     <section class="wrap section">
       <div class="card empty">
-        <h2>Reviews are coming soon</h2>
-        <p>We’re collecting feedback from our students and clients. In the meantime, we’re happy to put you in touch with people we’ve worked with.</p>
+        <h2>Read our reviews on Google</h2>
+        <p>We only show real reviews from students and clients. Until they’re published here, you can read and leave reviews on our Google Business Profile — or ask us to put you in touch with people we’ve worked with.</p>
         <div class="btn-row">
-          <a class="btn" href="/contact#enquiry"><Icon name="arrow" /> Talk to us</a>
+          {site.googleBusinessUrl && <a class="btn" href={site.googleBusinessUrl} target="_blank" rel="noopener" data-track="gbp" data-label="testimonials-empty"><Icon name="star" /> Google reviews</a>}
+          <a class="btn btn--alt" href="/contact#enquiry"><Icon name="arrow" /> Talk to us</a>
           <a class="btn btn--ghost" href={whatsappChatHref()} target="_blank" rel="noopener" data-track="whatsapp" data-label="testimonials-empty"><Icon name="whatsapp" /> WhatsApp</a>
         </div>
       </div>

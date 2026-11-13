@@ -1,27 +1,46 @@
 ---
 import Icon from './Icon.astro';
-import { site, whatsappShareHref } from '../config/site';
+import { site, telHref, whatsappShareHref } from '../config/site';
 import { cleanPath } from '../lib/content';
 const pageUrl = new URL(cleanPath(Astro.url.pathname), Astro.site).href;
 const year = new Date().getFullYear();
+const pages = [
+  ['/about', 'About'], ['/services', 'Services'], ['/academy', 'Academy'], ['/podcast', 'Podcast'],
+  ['/faq', 'FAQ'], ['/testimonials', 'Testimonials'], ['/contact', 'Contact'], ['/privacy', 'Privacy'],
+] as const;
 ---
 <footer class="ftr">
   <div class="wrap ftr__in">
-    <span class="ftr__tag">{site.tagline}</span>
-    <a href={site.instagramUrl} target="_blank" rel="noopener" data-track="instagram" data-label="footer"><Icon name="instagram" /> @{site.instagramHandle}</a>
-    <a href={whatsappShareHref(pageUrl, `${site.name} — ${site.positioning}.`)} target="_blank" rel="noopener" data-track="share" data-label="footer"><Icon name="share" /> Share on WhatsApp</a>
-    <a href="/testimonials">Testimonials</a>
-    <a href="/faq">FAQ</a>
-    <a href="/privacy">Privacy</a>
-    <span class="muted">© {year} {site.name}</span>
+    <div class="ftr__brand">
+      <!-- Footer is always dark, so it always uses the white lockup (PRD 2 §1). -->
+      <img src="/brand/logo-lockup-dark.webp" alt="Growtick — Ideas That Move Business Forward." width="237" height="56" loading="lazy" decoding="async" />
+      <p>Learning, digital and business support in Chickpet, {site.address.city}.</p>
+    </div>
+    <nav class="ftr__nav" aria-label="Footer">
+      {pages.map(([href, label]) => <a href={href}>{label}</a>)}
+    </nav>
+    <div class="ftr__links">
+      <a href={telHref} data-track="call" data-label="footer"><Icon name="phone" /> {site.phoneDisplay}</a>
+      <a href={site.instagramUrl} target="_blank" rel="noopener" data-track="instagram" data-label="footer"><Icon name="instagram" /> @{site.instagramHandle}</a>
+      {site.googleBusinessUrl && <a href={site.googleBusinessUrl} target="_blank" rel="noopener" data-track="gbp" data-label="footer"><Icon name="pin" /> Google Business</a>}
+      <a href={whatsappShareHref(pageUrl, `${site.name} — ${site.tagline}`)} target="_blank" rel="noopener" data-track="share" data-label="footer"><Icon name="share" /> Share on WhatsApp</a>
+    </div>
+    <p class="ftr__copy">© {year} {site.name}. All rights reserved.</p>
   </div>
 </footer>
 
 <style>
-  .ftr { border-top: 1px solid var(--border); padding-block: 1.25rem 5.5rem; font-size: 0.9rem; }
-  .ftr__in { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.25rem; }
-  .ftr__tag { font: 500 0.95rem var(--font-display); color: var(--heading); flex-basis: 100%; }
-  .ftr a { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; color: var(--muted); text-decoration: none; }
-  .ftr a:hover { color: var(--brand-text); text-decoration: underline; }
-  @media (min-width: 1024px) { .ftr__tag { flex-basis: auto; margin-right: auto; } .ftr { padding-bottom: 1.25rem; } }
+  /* Bottom padding leaves room for the floating WhatsApp button (PRD 2 §6). */
+  .ftr { background: #17121f; color: #c0b8c9; padding-block: 2.5rem calc(1.5rem + var(--fab-space)); font-size: 0.9rem; }
+  :global([data-theme='dark']) .ftr { background: #100c16; border-top: 1px solid var(--border); }
+  .ftr__in { display: grid; gap: 1.5rem; }
+  @media (min-width: 900px) { .ftr__in { grid-template-columns: 1.3fr 1fr 1fr; align-items: start; } .ftr__copy { grid-column: 1 / -1; } }
+  .ftr__brand img { width: 237px; height: auto; margin-bottom: 0.75rem; }
+  .ftr__brand p { margin: 0; max-width: 28rem; }
+  .ftr__nav { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+  .ftr__links { display: grid; }
+  .ftr a { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; color: #ddd4e5; text-decoration: none; }
+  .ftr a:hover { color: #fff; text-decoration: underline; }
+  .ftr a :global(svg) { color: #c99bf0; }
+  .ftr__copy { margin: 0; padding-top: 1rem; border-top: 1px solid rgb(255 255 255 / 0.12); font-size: 0.82rem; }
 </style>

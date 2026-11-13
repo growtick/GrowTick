@@ -1,6 +1,6 @@
 ---
 id: faq-08
-order: 8
+order: 18
 question: "What is the minimum order for printing and corporate gifts?"
 topic: creative-b2b
 published: true

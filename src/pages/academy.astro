@@ -7,8 +7,36 @@ import { breadcrumbs } from '../lib/schema';
 
 const academy = (await getServices()).filter((s) => s.data.pillar === 'skill-academy');
 
+// Featured course (PRD 2 §4). Evergreen: no dates or fees, so it never goes stale.
+const gst = {
+  title: 'Master Your GST Compliance',
+  line: 'A practical, career-ready GST program for students and young professionals.',
+  learn: [
+    'Understand Input Tax Credit (ITC)',
+    'File GSTR-1, GSTR-2B & GSTR-3B on time',
+    'GST in your books, invoicing & e-way bill rules',
+  ],
+  highlights: [
+    { icon: 'users', text: 'Expert-led sessions' },
+    { icon: 'book', text: 'Practical learning with real-world examples' },
+    { icon: 'chart', text: 'Skills for better career opportunities' },
+    { icon: 'award', text: 'Certificate of completion' },
+  ],
+  tagline: 'Be GST ready. Be future ready.',
+  enrolHref: '/contact?service=gst-compliance-course#enquiry',
+} as const;
+
+// "Learning that connects knowledge to action" — reference design.
+const steps = [
+  { t: 'Start with a clear foundation', d: 'Understand the key ideas, terminology and process — without getting lost in unnecessary complexity.' },
+  { t: 'Learn by doing', d: 'Apply each concept through guided exercises, examples and practical workflows.' },
+  { t: 'Connect skills to real situations', d: 'See how the learning translates into workplace tasks, business processes and everyday decisions.' },
+  { t: 'Take your next step', d: 'Identify what to practise next and keep building capability beyond the course.' },
+];
+
 // Durations, batches and fees are shared on request.
 const courses = [
+  { name: 'GST Compliance (ITC, GSTR-1/2B/3B, e-way bill)', duration: 'On request', batches: 'On request' },
   { name: 'Tally Prime (basic to advanced)', duration: 'On request', batches: 'Weekday & weekend batches — on request' },
   { name: 'Graphic Design (Photoshop)', duration: 'On request', batches: 'On request' },
   { name: 'Web & Ecommerce', duration: 'On request', batches: 'On request' },
@@ -16,17 +44,75 @@ const courses = [
   { name: 'Computer Basics (Email, MS Office)', duration: 'On request', batches: 'On request' },
   { name: 'Next-Gen Business Training', duration: 'Tailored', batches: 'One-to-one / family groups' },
 ];
+
+const courseLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Course',
+  name: gst.title,
+  description: `${gst.line} ${gst.learn.join('. ')}.`,
+  url: new URL('/academy#gst-course', Astro.site).href,
+  image: new URL('/academy/gst-poster-1000.webp', Astro.site).href,
+  provider: { '@type': 'Organization', name: site.name, sameAs: site.academyUrl },
+  inLanguage: 'en-IN',
+};
 ---
 <Base
-  title="Skill Academy — Tally Prime, graphic design & computer courses in {city}"
-  description="Practical courses in {city}: Tally Prime, Photoshop graphic design, web & ecommerce, video & AI, computer basics and next-gen business training."
-  jsonLd={[breadcrumbs(Astro.site!, [{ name: 'Home', path: '/' }, { name: 'Skill Academy', path: '/academy' }])]}
+  title="Growtick Academy — GST, Tally Prime & computer courses in Chickpet, {city}"
+  description="Practical courses in Chickpet, {city}: GST Compliance (ITC, GSTR-1, GSTR-2B, GSTR-3B, e-way bill), Tally Prime, graphic design, web & ecommerce, video & AI and computer basics."
+  jsonLd={[breadcrumbs(Astro.site!, [{ name: 'Home', path: '/' }, { name: 'Academy', path: '/academy' }]), courseLd]}
+  waTopic="a Growtick Academy course"
 >
   <div class="wrap page-head">
-    <p class="overline">Skill Academy</p>
-    <h1>Learn skills that pay off tomorrow</h1>
-    <p class="lead">Hands-on courses for students, job seekers, staff and the next generation of business owners.</p>
+    <p class="overline">Growtick Academy</p>
+    <h1>Learning that connects knowledge to action.</h1>
+    <p class="lead">Built around understanding, guided practice and the confidence to apply skills in real situations.</p>
   </div>
+
+  <section class="wrap" id="gst-course" aria-labelledby="gst-h">
+    <article class="gst">
+      <div class="gst__img">
+        <img
+          src="/academy/gst-poster-640.webp"
+          srcset="/academy/gst-poster-640.webp 640w, /academy/gst-poster-1000.webp 1000w"
+          sizes="(min-width: 960px) 520px, 100vw"
+          width="1000" height="845" alt="Growtick poster: Master Your GST Compliance — Input Tax Credit, GSTR filing, books, invoicing and e-way bill rules"
+          loading="eager" fetchpriority="high" decoding="async"
+        />
+      </div>
+      <div class="gst__body">
+        <p class="gst__badge"><Icon name="star" /> Featured course</p>
+        <h2 id="gst-h">{gst.title}</h2>
+        <p class="gst__line">{gst.line}</p>
+        <h3 class="gst__sub">What you learn</h3>
+        <ul class="gst__learn" role="list">
+          {gst.learn.map((l) => <li><Icon name="check" /> {l}</li>)}
+        </ul>
+        <h3 class="gst__sub">Highlights</h3>
+        <ul class="gst__hl" role="list">
+          {gst.highlights.map((h) => <li><Icon name={h.icon} /> {h.text}</li>)}
+        </ul>
+        <p class="gst__tag">{gst.tagline}</p>
+        <div class="btn-row">
+          <a class="btn" href={gst.enrolHref} data-track="enrol" data-label="academy-gst">Enrol Now <Icon name="arrow" /></a>
+          <a class="gst__more" href={site.academyUrl} target="_blank" rel="noopener">Visit Growtick Academy <Icon name="external" /></a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="wrap section approach" aria-labelledby="how-h">
+    <div>
+      <p class="overline">How we teach</p>
+      <h2 id="how-h">A course should do more than explain a topic.</h2>
+      <p class="muted">Explore learning pathways in finance and compliance, accounting tools, digital productivity and professional skills. Course content and duration can be shaped around the subject and learner level.</p>
+      <a class="btn btn--alt" href="/contact?service=learn-in-demand-skills#enquiry" data-track="enquire" data-label="academy">Enquire about courses <Icon name="external" /></a>
+    </div>
+    <ol class="steps" role="list">
+      {steps.map((s, i) => (
+        <li><span class="steps__n">{String(i + 1).padStart(2, '0')}</span><div><h3>{s.t}</h3><p class="muted">{s.d}</p></div></li>
+      ))}
+    </ol>
+  </section>
 
   <section class="wrap section" aria-labelledby="courses-h">
     <h2 id="courses-h">Courses, durations and batches</h2>
@@ -41,8 +127,8 @@ const courses = [
       </table>
     </div>
     <div class="btn-row mt">
-      <a class="btn" href="/contact?service=learn-in-demand-skills#enquiry" data-track="enquire" data-label="academy"><Icon name="arrow" /> Ask about a batch</a>
-      <a class="btn btn--ghost" href={whatsappChatHref('a Skill Academy course')} target="_blank" rel="noopener" data-track="whatsapp" data-label="academy"><Icon name="whatsapp" /> WhatsApp</a>
+      <a class="btn" href="/contact?service=learn-in-demand-skills#enquiry" data-track="enquire" data-label="academy-table"><Icon name="arrow" /> Ask about a batch</a>
+      <a class="btn btn--ghost" href={whatsappChatHref('a Growtick Academy course')} target="_blank" rel="noopener" data-track="whatsapp" data-label="academy"><Icon name="whatsapp" /> WhatsApp</a>
     </div>
   </section>
 
@@ -57,6 +143,36 @@ const courses = [
 </Base>
 
 <style>
+  /* Featured GST card */
+  .gst { display: grid; overflow: hidden; border-radius: 28px; border: 1px solid var(--border); background: var(--surface-alt); box-shadow: var(--shadow-hover); }
+  @media (min-width: 960px) { .gst { grid-template-columns: 520px 1fr; align-items: stretch; } }
+  .gst__img { background: #f6effb; }
+  .gst__img img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+  .gst__body { padding: clamp(1.25rem, 4vw, 2.25rem); }
+  .gst__badge { display: inline-flex; align-items: center; gap: 0.35rem; margin: 0 0 0.75rem; padding: 0.35rem 0.75rem; border-radius: 999px; background: var(--surface); color: var(--brand-text); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+  .gst__badge :global(svg) { width: 14px; height: 14px; }
+  .gst h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); margin-bottom: 0.4rem; }
+  .gst__line { color: var(--muted); font-size: 1.05rem; }
+  .gst__sub { font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--brand-text); margin: 1.1rem 0 0.5rem; }
+  .gst__learn, .gst__hl { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
+  .gst__hl { grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .gst__hl { grid-template-columns: 1fr 1fr; } }
+  .gst__learn li, .gst__hl li { display: flex; gap: 0.55rem; align-items: start; }
+  .gst__learn :global(svg), .gst__hl :global(svg) { color: var(--brand); margin-top: 0.15rem; }
+  .gst__learn li { font-weight: 600; }
+  .gst__hl li { font-size: 0.93rem; color: var(--muted); }
+  .gst__tag { margin: 1.25rem 0 1rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.8rem; color: var(--heading); }
+  .gst__more { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 44px; font-weight: 700; font-size: 0.9rem; }
+
+  /* How we teach */
+  .approach { display: grid; gap: 2rem; }
+  @media (min-width: 900px) { .approach { grid-template-columns: 0.9fr 1.1fr; align-items: start; } }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+  .steps li { display: flex; gap: 1rem; padding: 1.1rem 1.2rem; border-radius: var(--radius); background: var(--surface-alt); border: 1px solid var(--border); }
+  .steps__n { flex: none; font: 800 0.85rem/1.6 var(--font-display); color: var(--accent-deco); }
+  .steps h3 { font-size: 1.05rem; margin: 0 0 0.2rem; }
+  .steps p { margin: 0; font-size: 0.95rem; }
+
   .tbl { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); }
   table { width: 100%; border-collapse: collapse; min-width: 34rem; }
   th, td { text-align: left; padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); }

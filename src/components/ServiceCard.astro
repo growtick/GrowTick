@@ -12,9 +12,9 @@ const enquireHref = enquire === 'home' ? `#contact` : `/contact?service=${s.slug
 <article class="svc">
   <div class="svc__top">
     <span class="svc__icon"><Icon name={s.icon as IconName} /></span>
+    <H class="svc__title"><span class="sr-only">{pad2(s.number)} </span>{s.title}</H>
     <span class="svc__num" aria-hidden="true">{pad2(s.number)}</span>
   </div>
-  <H class="svc__title"><span class="sr-only">{pad2(s.number)} </span>{s.title}</H>
   <p class="svc__hook">{s.hook}</p>
   <div class="svc__actions">
     <a class="btn btn--sm btn--alt" href={`/services/${s.slug}`} aria-label={`Know more about ${s.title}`}>Know more</a>
@@ -23,12 +23,15 @@ const enquireHref = enquire === 'home' ? `#contact` : `/contact?service=${s.slug
 </article>
 
 <style>
-  .svc { display: flex; flex-direction: column; gap: 0.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; min-height: 15rem; }
-  .svc__top { display: flex; align-items: center; justify-content: space-between; }
-  .svc__icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: var(--bg); color: var(--brand); }
-  .svc__icon :global(svg) { width: 26px; height: 26px; }
-  .svc__num { font: 700 2rem/1 var(--font-display); color: var(--brand); opacity: 0.9; }
-  .svc__title { font-size: 1.15rem; margin: 0.25rem 0 0; }
-  .svc__hook { color: var(--muted); margin: 0; flex: 1; }
-  .svc__actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  /* Compact card (PRD 2 §6): icon, title and number on one row; hook clamped to 2 lines. */
+  .svc { display: flex; flex-direction: column; gap: 0.6rem; background: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; box-shadow: var(--shadow); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+  .svc:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+  .svc__top { display: flex; align-items: center; gap: 0.7rem; }
+  .svc__icon { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--surface); color: var(--brand); }
+  .svc__icon :global(svg) { width: 22px; height: 22px; }
+  .svc__title { flex: 1; font-size: 1.02rem; line-height: 1.2; margin: 0; }
+  .svc__num { flex: none; align-self: start; font: 800 0.8rem/1 var(--font-display); color: var(--accent-deco); letter-spacing: 0.06em; }
+  .svc__hook { color: var(--muted); margin: 0; font-size: 0.92rem; line-height: 1.45; flex: 1; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .svc__actions { display: flex; gap: 0.5rem; }
+  .svc__actions .btn { flex: 1; padding-inline: 0.6rem; font-size: 0.85rem; }
 </style>

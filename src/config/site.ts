@@ -8,7 +8,7 @@
 
 export const site = {
   name: 'Growtick',
-  tagline: 'Skills Today for Brighter Tomorrow',
+  tagline: 'Ideas That Move Business Forward.',
   positioning: 'Skill Academy & 360° Corporate Solutions',
   description:
     'Practical training, digital growth, finance and automation under one roof — Tally Prime courses, websites, GST notice replies, printing and corporate gifting.',
@@ -21,19 +21,24 @@ export const site = {
   instagramHandle: 'growtick.in',
   instagramUrl: 'https://www.instagram.com/growtick.in',
 
-  // Office address still to be confirmed (PRD-OQ#3): office address and city for Google Maps and local SEO.
+  // Office address: street still to be confirmed (PRD-OQ#3). Locality from the Chickpet venue.
   address: {
     street: '',
-    locality: '',
+    locality: 'Chickpet',
     city: 'Bengaluru', // placeholder city, used in page titles for local SEO
     region: 'Karnataka',
     postalCode: '',
     country: 'IN',
   },
-  /** TODO(PRD-OQ#3): set once the address is known; the map shows a placeholder until then. */
-  mapEmbedUrl: '',
-  /** TODO(PRD-OQ#3): Google Business Profile link. */
-  googleBusinessUrl: '',
+  /** Keyless Google Maps embed (click-to-load). Confirm it lands on the Growtick listing; replace with
+   *  the listing's own "Share → Embed a map" URL for an exact pin. */
+  mapEmbedUrl: 'https://maps.google.com/maps?q=Growtick%2C%20Chickpet%2C%20Bengaluru&output=embed',
+  /** Google Business Profile (PRD 2 §3). */
+  googleBusinessUrl: 'https://share.google/ILU0uE7Niejzn4QnC',
+  /** GROWTICK Academy subdomain (PRD 2 §4). */
+  academyUrl: 'https://academy.growtick.in/',
+  /** Google Search Console HTML-tag verification token (content="…" value only). */
+  googleSiteVerification: '',
   hours: 'Mon–Sat, 10:00 am – 7:00 pm', // TODO: confirm opening hours
 
   // Hosting is billed monthly or yearly, based on requirements (decided by Growtick).
@@ -42,6 +47,41 @@ export const site = {
   // Course fees: on request (decided by Growtick). Brochure shared on request.
   showCourseFees: false,
 } as const;
+
+/**
+ * Lead-form options that are not one of the 19 service pages (PRD 2 §4).
+ * `value` is stored in leads.service; keep values stable.
+ */
+export const extraLeadOptions = [
+  { value: 'gst-compliance-course', label: 'GST Compliance course', group: 'Courses' },
+  { value: 'podcast-collaboration', label: 'Podcast / guest / collaboration', group: 'Other' },
+] as const;
+
+/** Floating points under the hero buttons (PRD 2 §2). Each opens its page. */
+export const tickerItems: { label: string; href: string }[] = [
+  { label: 'Tally Prime training', href: '/services/learn-in-demand-skills' },
+  { label: 'GST Compliance course', href: '/academy#gst-course' },
+  { label: 'Graphic design', href: '/services/photoshop-graphic-design' },
+  { label: 'Websites', href: '/services/curated-static-website' },
+  { label: 'Google Business listing', href: '/services/google-business-listing' },
+  { label: 'Social media', href: '/services/social-media-crm-ads' },
+  { label: 'AI automation', href: '/services/ai-powered-solutions' },
+  { label: 'Logo animation', href: '/services/logo-animation' },
+  { label: 'Printing', href: '/services/commercial-printing' },
+  { label: 'Corporate gifting', href: '/services/corporate-gifting-curation' },
+  { label: 'Accounting & GST', href: '/services/accounting-tally-prime' },
+  { label: 'Trademark registration', href: '/services/trademark-registration' },
+];
+
+/** Team cards on the About page (PRD 2 §4). Photo: public/team/<slug>.webp, square ≥ 800 px. */
+export const team = [
+  { slug: 'naveen-jain', name: 'Naveen Jain', role: 'Marketing Head', intro: 'Naveen heads marketing at Growtick — websites, Google Business listings, social media and campaigns. He is usually the first person you speak to when you call.' },
+  { slug: 'gaurav-jain', name: 'Gaurav Jain', role: 'Operations Head', intro: 'Gaurav runs operations — printing, corporate gifting, accounting, GST and trademark work — and makes sure every job is delivered on time.' },
+  { slug: 'yash-jain', name: 'Yash Jain', role: 'Tech Lead', intro: 'Yash leads technology — websites, ecommerce stores, AI tools and automation — and keeps the Growtick website fast and secure.' },
+] as const;
+
+/** Podcast episodes; the list is hidden while empty. url: YouTube/Spotify link. */
+export const podcastEpisodes: { title: string; guest?: string; language?: string; url: string }[] = [];
 
 export const telHref = `tel:+${site.phoneE164}`;
 

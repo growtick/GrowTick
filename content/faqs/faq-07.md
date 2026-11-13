@@ -1,6 +1,6 @@
 ---
 id: faq-07
-order: 7
+order: 17
 question: "How long does trademark registration take?"
 topic: trademark-ip
 published: true

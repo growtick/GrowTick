@@ -1,0 +1,61 @@
+---
+/**
+ * Floating points (PRD 2 §2): one line of service names moving right → left.
+ * Pure CSS marquee (list rendered twice, track slides by exactly one copy → seamless).
+ * Pauses on hover, keyboard focus and touch; each item opens its page.
+ * Reduced motion: no animation, the row simply scrolls sideways.
+ */
+import { tickerItems } from '../config/site';
+interface Props { label?: string }
+const { label = 'What we do' } = Astro.props;
+---
+<div class="tk" data-ticker>
+  <p class="sr-only">{label}:</p>
+  <div class="tk__track">
+    {[0, 1].map((copy) => (
+      <ul class="tk__list" role="list" aria-hidden={copy === 1 ? 'true' : undefined}>
+        {tickerItems.map((t) => (
+          <li><a href={t.href} tabindex={copy === 1 ? -1 : undefined} data-track="ticker" data-label={t.label}>{t.label}</a></li>
+        ))}
+      </ul>
+    ))}
+  </div>
+</div>
+
+<style>
+  .tk {
+    --dur: 45s;
+    position: relative; overflow: hidden; margin-top: 1.25rem; padding-block: 0.15rem;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  }
+  .tk__track { display: flex; width: max-content; animation: tk-move var(--dur) linear infinite; }
+  .tk:hover .tk__track, .tk:focus-within .tk__track, .tk.is-paused .tk__track { animation-play-state: paused; }
+  .tk__list { display: flex; list-style: none; margin: 0; padding: 0; }
+  .tk__list li { display: flex; align-items: center; }
+  .tk__list li::after { content: '·'; color: var(--accent-deco); font-weight: 800; padding-inline: 0.65rem; }
+  .tk a {
+    display: inline-flex; align-items: center; min-height: 40px; white-space: nowrap;
+    font: 700 0.85rem/1 var(--font-display); color: var(--muted); text-decoration: none; letter-spacing: 0.01em;
+  }
+  .tk a:hover, .tk a:focus-visible { color: var(--brand-text); text-decoration: underline; }
+  @keyframes tk-move { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tk { overflow-x: auto; scrollbar-width: none; }
+    .tk::-webkit-scrollbar { display: none; }
+    .tk__track { animation: none; }
+    .tk__list[aria-hidden] { display: none; }
+  }
+</style>
+
+<script>
+  // Touch: hold the line still while the finger is down, resume shortly after.
+  for (const el of document.querySelectorAll<HTMLElement>('[data-ticker]')) {
+    let t = 0;
+    el.addEventListener('touchstart', () => { clearTimeout(t); el.classList.add('is-paused'); }, { passive: true });
+    const resume = () => { clearTimeout(t); t = window.setTimeout(() => el.classList.remove('is-paused'), 2500); };
+    el.addEventListener('touchend', resume, { passive: true });
+    el.addEventListener('touchcancel', resume, { passive: true });
+  }
+</script>

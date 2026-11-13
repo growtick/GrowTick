@@ -1,13 +1,32 @@
 ---
 import Base from '../layouts/Base.astro';
-import HeroArt from '../components/HeroArt.astro';
 import Icon from '../components/Icon.astro';
+import TeamCard from '../components/TeamCard.astro';
 import { getEntry } from 'astro:content';
 import { renderMd } from '../lib/content';
+import { team } from '../config/site';
+import { breadcrumbs } from '../lib/schema';
 
 const page = (await getEntry('pages', 'about'))!;
+// "A connected approach to progress" — from the reference design.
+const approach = [
+  { icon: 'book', name: 'Learn', text: 'Learn concepts, practise with relevant examples and develop skills you can use beyond the classroom.' },
+  { icon: 'palette', name: 'Create', text: 'Shape stronger products, clearer brand experiences and digital touchpoints for your customers.' },
+  { icon: 'chart', name: 'Improve', text: 'Make day-to-day work more organised with useful digital tools and operating processes.' },
+  { icon: 'rocket', name: 'Grow', text: 'Turn learning and better systems into steady, measurable business and personal progress.' },
+] as const;
+const people = team.map((m) => ({
+  '@type': 'Person', name: m.name, jobTitle: m.role, worksFor: { '@type': 'Organization', name: 'Growtick' },
+}));
 ---
-<Base title={page.data.seoTitle} description={page.data.seoDescription}>
+<Base
+  title={page.data.seoTitle}
+  description={page.data.seoDescription}
+  jsonLd={[
+    breadcrumbs(Astro.site!, [{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }]),
+    { '@context': 'https://schema.org', '@graph': people },
+  ]}
+>
   <div class="wrap page-head about">
     <div>
       <p class="overline">About</p>
@@ -18,12 +37,43 @@ const page = (await getEntry('pages', 'about'))!;
         <a class="btn btn--ghost" href="/contact#enquiry">Contact us</a>
       </div>
     </div>
-    <div class="about__art"><HeroArt /></div>
   </div>
+
+  <section class="section approach" aria-labelledby="approach-h">
+    <div class="wrap">
+      <p class="overline">A connected approach to progress</p>
+      <h2 id="approach-h">Build skills. Strengthen businesses. Create what’s next.</h2>
+      <ul class="grid grid--4" role="list">
+        {approach.map((a) => (
+          <li class="card ap">
+            <span class="ap__ico"><Icon name={a.icon} /></span>
+            <h3>{a.name}</h3>
+            <p class="muted">{a.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="team-h">
+    <p class="overline">Our team</p>
+    <h2 id="team-h">The people you’ll work with</h2>
+    <ul class="grid grid--3 team" role="list">
+      {team.map((m) => <li><TeamCard {...m} /></li>)}
+    </ul>
+  </section>
 </Base>
 
 <style>
-  .about { display: grid; gap: 2rem; }
-  @media (min-width: 900px) { .about { grid-template-columns: 1.4fr 1fr; align-items: start; } }
-  .about__art { display: flex; justify-content: center; }
+  .approach { background: var(--surface); }
+  .approach h2 { max-width: 20ch; }
+  .grid--4 { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+  @media (min-width: 640px) { .grid--4 { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .grid--4 { grid-template-columns: repeat(4, 1fr); } }
+  .ap { background: var(--surface-alt); }
+  .ap h3 { margin: 0.75rem 0 0.35rem; }
+  .ap p { margin: 0; font-size: 0.95rem; }
+  .ap__ico { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; background: var(--grad); color: #fff; }
+  .ap__ico :global(svg) { width: 22px; height: 22px; }
+  .team { list-style: none; padding: 0; margin: 1.5rem 0 0; }
 </style>

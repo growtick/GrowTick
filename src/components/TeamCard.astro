@@ -1,0 +1,42 @@
+---
+/**
+ * Team card (PRD 2 §4). Shows public/team/<slug>.webp (square, ≥ 800 px, same
+ * background for all three) when it exists; otherwise the person's initials.
+ * Drop the photo in and rebuild — no code change needed.
+ */
+import { existsSync } from 'node:fs';
+interface Props { slug: string; name: string; role: string; intro: string }
+const { slug, name, role, intro } = Astro.props;
+const photo = `/team/${slug}.webp`;
+const hasPhoto = existsSync(`public${photo}`);
+const initials = name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+---
+<article class="tm">
+  <div class="tm__ph">
+    {hasPhoto
+      ? <img src={photo} alt={`${name}, ${role} at Growtick`} width="400" height="400" loading="lazy" decoding="async" />
+      : <span class="tm__ini" aria-hidden="true">{initials}</span>}
+  </div>
+  <div class="tm__body">
+    <h3>{name}</h3>
+    <p class="tm__role">{role}</p>
+    <p class="tm__intro">{intro}</p>
+  </div>
+</article>
+
+<style>
+  .tm { height: 100%; display: flex; flex-direction: column; background: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+  .tm__ph { aspect-ratio: 1; background: var(--surface); display: grid; place-items: center; }
+  .tm__ph img { width: 100%; height: 100%; object-fit: cover; }
+  .tm__ini { display: grid; place-items: center; width: 42%; aspect-ratio: 1; border-radius: 50%; background: var(--grad); color: #fff; font: 800 clamp(2rem, 7vw, 3rem)/1 var(--font-display); letter-spacing: -0.03em; }
+  .tm__body { padding: 1.1rem 1.2rem 1.3rem; }
+  .tm h3 { margin: 0; font-size: 1.2rem; }
+  .tm__role { margin: 0.15rem 0 0.6rem; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--brand-text); }
+  .tm__intro { margin: 0; color: var(--muted); font-size: 0.95rem; }
+  @media (max-width: 639px) {
+    .tm { flex-direction: row; }
+    .tm__ph { flex: none; width: 96px; align-self: start; margin: 1rem 0 1rem 1rem; border-radius: 16px; overflow: hidden; }
+    .tm__ini { width: 64px; font-size: 1.5rem; }
+    .tm__body { padding: 1rem; }
+  }
+</style>

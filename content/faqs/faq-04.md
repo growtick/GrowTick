@@ -1,6 +1,6 @@
 ---
 id: faq-04
-order: 4
+order: 14
 question: "Who owns the domain if I stop the service?"
 topic: web-digital
 published: true

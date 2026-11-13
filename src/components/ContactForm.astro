@@ -7,7 +7,7 @@
  */
 import Icon from './Icon.astro';
 import { getServices, pad2, cleanPath } from '../lib/content';
-import { site, telHref, whatsappChatHref } from '../config/site';
+import { site, telHref, whatsappChatHref, extraLeadOptions } from '../config/site';
 import { MESSAGE_MAX } from '../lib/lead';
 import { PUBLIC_TURNSTILE_SITE_KEY } from 'astro:env/client';
 
@@ -17,7 +17,7 @@ const services = await getServices();
 const full = variant === 'full';
 const f = (n: string) => `${id}-${n}`;
 ---
-<form class="lead" id={id} action="/api/lead" method="post" novalidate data-lead-form data-turnstile={PUBLIC_TURNSTILE_SITE_KEY ?? ''}>
+<form class="lead" id={id} action="/api/lead" method="post" novalidate data-lead-form data-turnstile={PUBLIC_TURNSTILE_SITE_KEY ?? ''} data-wa={site.phoneE164}>
   <div class="lead__fields">
     <div class="fld">
       <label for={f('name')}>Name <span aria-hidden="true">*</span></label>
@@ -40,8 +40,16 @@ const f = (n: string) => `${id}-${n}`;
       <label for={f('service')}>Service of interest <span aria-hidden="true">*</span></label>
       <select id={f('service')} name="service" required aria-describedby={f('service-err')}>
         <option value="">Choose a service…</option>
-        {services.map((s) => <option value={s.data.slug} selected={s.data.slug === preselect}>{pad2(s.data.number)} · {s.data.title}</option>)}
-        <option value="other">Other</option>
+        <optgroup label="Courses">
+          {extraLeadOptions.filter((o) => o.group === 'Courses').map((o) => <option value={o.value} selected={o.value === preselect}>{o.label}</option>)}
+        </optgroup>
+        <optgroup label="Services">
+          {services.map((s) => <option value={s.data.slug} selected={s.data.slug === preselect}>{pad2(s.data.number)} · {s.data.title}</option>)}
+        </optgroup>
+        <optgroup label="Other">
+          {extraLeadOptions.filter((o) => o.group === 'Other').map((o) => <option value={o.value} selected={o.value === preselect}>{o.label}</option>)}
+          <option value="other">Other enquiry</option>
+        </optgroup>
       </select>
       <p class="fld__err" id={f('service-err')} data-err="service"></p>
     </div>
@@ -72,6 +80,7 @@ const f = (n: string) => `${id}-${n}`;
   <button class="btn" type="submit" data-submit><Icon name="arrow" /> Send enquiry</button>
 
   <div class="lead__status" role="status" aria-live="polite" tabindex="-1" data-status></div>
+  <a class="btn lead__wa" href={whatsappChatHref()} data-wa-alert hidden target="_blank" rel="noopener" data-track="whatsapp_alert" data-label="form"><Icon name="whatsapp" /> Send my enquiry on WhatsApp</a>
   <div class="lead__fallback" data-fallback hidden>
     <p><strong>Sorry, we couldn’t send your enquiry just now.</strong> Your details are still here — try again, or reach us directly:</p>
     <div class="btn-row">
@@ -105,6 +114,8 @@ const f = (n: string) => `${id}-${n}`;
   .lead__status { padding: 1rem; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); }
   .lead__fallback { padding: 1rem; border-radius: 12px; background: var(--surface-alt); border: 1px solid var(--border); }
   .lead [data-submit][disabled] { opacity: 0.6; cursor: progress; }
+  .lead__wa { justify-self: start; }
+  .lead__wa[hidden] { display: none; }
 </style>
 
 <script>
@@ -122,6 +133,20 @@ const f = (n: string) => `${id}-${n}`;
       document.head.appendChild(s);
     });
     return tsLoading;
+  }
+
+  /** wa.me link to Growtick with the enquiry pre-filled, sent from the visitor's own WhatsApp. */
+  function whatsappAlertHref(form: HTMLFormElement, raw: Record<string, unknown>): string {
+    const sel = form.querySelector<HTMLSelectElement>('select[name=service]');
+    const service = (sel?.selectedOptions[0]?.textContent ?? String(raw.service ?? '')).replace(/^\d{2} · /, '');
+    const lines = [
+      'Hi Growtick, I just sent an enquiry on your website.',
+      `Name: ${raw.name ?? ''}`,
+      `Phone: ${raw.phone ?? ''}`,
+      `Interested in: ${service}`,
+      raw.message ? `Message: ${raw.message}` : '',
+    ].filter(Boolean);
+    return `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(lines.join('\n'))}`;
   }
 
   document.querySelectorAll<HTMLFormElement>('[data-lead-form]').forEach((form) => {
@@ -218,10 +243,16 @@ const f = (n: string) => `${id}-${n}`;
         const data = await res.json().catch(() => ({}));
         if (res.ok) {
           track('form_submit', String(raw.service ?? ''));
+          const wa = whatsappAlertHref(form, raw);
           form.querySelector('.lead__fields')!.remove();
           form.querySelectorAll('.fld--check, [data-submit], .lead__ts').forEach((n) => n.remove());
-          status.innerHTML = '<strong>Thank you!</strong> We’ve received your enquiry and will call you back soon. Need us sooner? Use the WhatsApp button.';
+          status.innerHTML = '<strong>Thank you!</strong> Your enquiry is saved and our team has been emailed. Tap below to also send it on WhatsApp — we usually reply the same day.';
+          const waBtn = form.querySelector<HTMLAnchorElement>('[data-wa-alert]')!;
+          waBtn.href = wa;
+          waBtn.hidden = false;
           status.focus?.();
+          // Phones: open WhatsApp with the enquiry ready to send (PRD 2 §6 WhatsApp alert).
+          if (matchMedia('(pointer: coarse)').matches) setTimeout(() => { track('whatsapp_alert', 'auto'); location.href = wa; }, 1200);
           return;
         }
         if (res.status === 400 && data.errors) { status.textContent = ''; showErrors(data.errors); return; }

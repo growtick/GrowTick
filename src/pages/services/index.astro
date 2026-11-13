@@ -10,14 +10,14 @@ const services = await getServices();
 const groups = pillars.map((p) => ({ ...p, items: services.filter((s) => s.data.pillar === p.id) })).filter((g) => g.items.length);
 ---
 <Base
-  title="Services — training, websites, GST, printing & gifting in {city}"
+  title="Services — Tally & GST courses, websites, printing & gifting in Chickpet, {city}"
   description="All 19 Growtick services in 5 pillars: Skill Academy, Tech & Finance, Web & Digital, Creative & B2B and Trademark IP, in {city}."
   jsonLd={[breadcrumbs(Astro.site!, [{ name: 'Home', path: '/' }, { name: 'Services', path: '/services' }])]}
 >
   <div class="wrap page-head">
-    <p class="overline">Services</p>
-    <h1>19 services, one partner</h1>
-    <p class="lead">Practical training, digital growth, finance and automation — pick a pillar or browse them all.</p>
+    <p class="overline">What we do</p>
+    <h1>The capabilities to learn, launch and operate better.</h1>
+    <p class="lead">Choose the support that fits your next step. Growtick combines learning and business services in one connected ecosystem — 19 services in 5 groups.</p>
   </div>
 
   <div class="wrap filters" data-filters>
@@ -43,13 +43,22 @@ const groups = pillars.map((p) => ({ ...p, items: services.filter((s) => s.data.
 </Base>
 
 <style>
-  fieldset { border: 0; padding: 0; margin: 0 0 0.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  /* One sideways-scrolling row of chips on phones (PRD 2 §6), edge fade hints at more. */
+  fieldset {
+    border: 0; padding: 0.25rem var(--gutter) 0.5rem; margin: 0 calc(var(--gutter) * -1) 0.5rem;
+    display: flex; flex-wrap: nowrap; gap: 0.5rem; overflow-x: auto; scroll-snap-type: x proximity;
+    scrollbar-width: none; overscroll-behavior-x: contain;
+    -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent);
+  }
+  fieldset::-webkit-scrollbar { display: none; }
+  @media (min-width: 900px) { fieldset { -webkit-mask-image: none; mask-image: none; flex-wrap: wrap; } }
   fieldset input { position: absolute; opacity: 0; pointer-events: none; }
-  fieldset label { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; padding: 0 1rem; border-radius: 999px; border: 1.5px solid var(--border); cursor: pointer; font: 500 0.95rem var(--font-display); color: var(--heading); }
+  fieldset label { flex: none; scroll-snap-align: start; white-space: nowrap; display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; padding: 0 1rem; border-radius: 999px; border: 1.5px solid var(--border); background: var(--surface-alt); cursor: pointer; font: 700 0.9rem var(--font-display); color: var(--heading); }
+  fieldset label:last-of-type { margin-right: 2rem; }
   fieldset input:checked + label { background: var(--btn-alt); color: var(--btn-alt-text); border-color: var(--btn-alt); }
   fieldset input:focus-visible + label { outline: 3px solid var(--focus); outline-offset: 2px; }
   .pillar { padding-block: 1.5rem; }
-  .pillar h2 { display: flex; align-items: center; gap: 0.6rem; font-size: 1.4rem; }
+  .pillar h2 { display: flex; align-items: center; gap: 0.6rem; font-size: 1.35rem; letter-spacing: -0.02em; }
   .pillar h2 :global(svg) { color: var(--brand); }
   ul { list-style: none; padding: 0; margin: 0; }
   ul > li { display: flex; }
