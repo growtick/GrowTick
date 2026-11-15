@@ -2,12 +2,16 @@
 number: 5
 slug: curated-static-website
 pillar: web-digital
-title: "Curated Static Website"
-hook: "Hosting from ₹400"
+title: Curated Static Website
+hook: Hosting from ₹400
 icon: globe
-seoTitle: "Website design in {city}"
-seoDescription: "Fast, curated static websites for small businesses in {city}, with hosting from ₹400."
-faqs: [faq-03, faq-04]
+seoTitle: 'Website design in {city}'
+seoDescription: >-
+  Fast, curated static websites for small businesses in {city}, with hosting
+  from ₹400.
+faqs:
+  - faq-03
+  - faq-04
 published: true
 ---
 

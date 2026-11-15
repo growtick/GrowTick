@@ -1,9 +1,9 @@
 ---
 id: faq-08
-order: 18
-question: "What is the minimum order for printing and corporate gifts?"
+order: 8
+question: What is the minimum order for printing and corporate gifts?
 topic: creative-b2b
 published: true
 ---
 
-Minimum quantities depend on the item: business cards, brochures, posters, banners and gift sets each have their own. Tell us what you need and we'll confirm the minimum and the price. Bulk orders are dispatched quickly once approved.
+TODO(answer): Growtick to supply the final answer. Until then, call or WhatsApp us and we'll answer within the day.

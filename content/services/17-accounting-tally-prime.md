@@ -2,12 +2,13 @@
 number: 17
 slug: accounting-tally-prime
 pillar: tech-finance
-title: "Accounting & Tally Prime"
-hook: "Setup, GST and ITR filing"
+title: Accounting & Tally Prime
+hook: 'Setup, GST and ITR filing'
 icon: receipt
-seoTitle: "Accounting, GST & ITR filing in {city}"
-seoDescription: "Tally Prime billing setup, GST and ITR filing and year-end support in {city}."
-faqs: [faq-06]
+seoTitle: 'Accounting, GST & ITR filing in {city}'
+seoDescription: 'Tally Prime billing setup, GST and ITR filing and year-end support in {city}.'
+faqs:
+  - faq-06
 published: true
 ---
 

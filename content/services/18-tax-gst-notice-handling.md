@@ -2,12 +2,13 @@
 number: 18
 slug: tax-gst-notice-handling
 pillar: tech-finance
-title: "Tax & GST Notice Handling"
-hook: "Fast expert replies"
+title: Tax & GST Notice Handling
+hook: Fast expert replies
 icon: scales
-seoTitle: "GST notice reply in {city}"
-seoDescription: "Expert GST and tax notice replies and case closure in {city}."
-faqs: [faq-06]
+seoTitle: 'GST notice reply in {city}'
+seoDescription: 'Expert GST and tax notice replies and case closure in {city}.'
+faqs:
+  - faq-06
 published: true
 ---
 

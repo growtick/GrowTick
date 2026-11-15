@@ -2,12 +2,13 @@
 number: 19
 slug: trademark-registration
 pillar: trademark-ip
-title: "Trademark Registration"
-hook: "Own your brand name and logo"
+title: Trademark Registration
+hook: Own your brand name and logo
 icon: shield
-seoTitle: "Trademark registration in {city}"
-seoDescription: "Trademark registration for brand name, logo and tagline in {city}."
-faqs: [faq-07]
+seoTitle: 'Trademark registration in {city}'
+seoDescription: 'Trademark registration for brand name, logo and tagline in {city}.'
+faqs:
+  - faq-07
 published: true
 ---
 

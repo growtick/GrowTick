@@ -2,12 +2,15 @@
 number: 6
 slug: google-business-listing
 pillar: web-digital
-title: "Google Business Listing"
-hook: "Get found by customers searching nearby"
+title: Google Business Listing
+hook: Get found by customers searching nearby
 icon: pin
-seoTitle: "Google Business Profile setup in {city}"
-seoDescription: "Verified Google Business Profile setup for improved local visibility in {city}."
-faqs: [faq-05]
+seoTitle: 'Google Business Profile setup in {city}'
+seoDescription: >-
+  Verified Google Business Profile setup for improved local visibility in
+  {city}.
+faqs:
+  - faq-05
 published: true
 ---
 

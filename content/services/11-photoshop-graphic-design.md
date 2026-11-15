@@ -2,11 +2,13 @@
 number: 11
 slug: photoshop-graphic-design
 pillar: creative-b2b
-title: "Photoshop Graphic Design"
-hook: "High-resolution layouts and brand stationery"
+title: Photoshop Graphic Design
+hook: High-resolution layouts and brand stationery
 icon: palette
-seoTitle: "Graphic design in {city}"
-seoDescription: "Photoshop graphic design: high-resolution layouts, promo assets and brand stationery in {city}."
+seoTitle: 'Graphic design in {city}'
+seoDescription: >-
+  Photoshop graphic design: high-resolution layouts, promo assets and brand
+  stationery in {city}.
 faqs: []
 published: true
 ---

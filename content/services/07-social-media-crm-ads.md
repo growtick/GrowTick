@@ -2,11 +2,11 @@
 number: 7
 slug: social-media-crm-ads
 pillar: web-digital
-title: "Social Media, CRM & Ads"
-hook: "Automated CRM pipelines that boost your brand"
+title: 'Social Media, CRM & Ads'
+hook: Automated CRM pipelines that boost your brand
 icon: megaphone
-seoTitle: "Social media, CRM & ads in {city}"
-seoDescription: "Social media management, ads and automated CRM lead pipelines in {city}."
+seoTitle: 'Social media, CRM & ads in {city}'
+seoDescription: 'Social media management, ads and automated CRM lead pipelines in {city}.'
 faqs: []
 published: true
 ---

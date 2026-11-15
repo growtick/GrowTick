@@ -2,11 +2,13 @@
 number: 10
 slug: logo-animation
 pillar: creative-b2b
-title: "Logo Animation"
-hook: "Your logo, in motion"
+title: Logo Animation
+hook: 'Your logo, in motion'
 icon: play
-seoTitle: "Logo animation in {city}"
-seoDescription: "Logo animation from your static logo, ready for websites and Instagram reels — {city}."
+seoTitle: 'Logo animation in {city}'
+seoDescription: >-
+  Logo animation from your static logo, ready for websites and Instagram reels —
+  {city}.
 faqs: []
 published: true
 ---

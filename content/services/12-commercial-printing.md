@@ -2,12 +2,15 @@
 number: 12
 slug: commercial-printing
 pillar: creative-b2b
-title: "Commercial Printing"
-hook: "Cards, brochures, banners — fast bulk dispatch"
+title: Commercial Printing
+hook: 'Cards, brochures, banners — fast bulk dispatch'
 icon: printer
-seoTitle: "Commercial printing in {city}"
-seoDescription: "Business cards, brochures, posters and banners with fast bulk dispatch in {city}."
-faqs: [faq-08]
+seoTitle: 'Commercial printing in {city}'
+seoDescription: >-
+  Business cards, brochures, posters and banners with fast bulk dispatch in
+  {city}.
+faqs:
+  - faq-08
 published: true
 ---
 

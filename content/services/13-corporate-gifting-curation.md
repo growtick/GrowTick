@@ -2,12 +2,15 @@
 number: 13
 slug: corporate-gifting-curation
 pillar: creative-b2b
-title: "Corporate Gifting Curation"
-hook: "Concept to packaging for every gift"
+title: Corporate Gifting Curation
+hook: Concept to packaging for every gift
 icon: gift
-seoTitle: "Corporate gifting in {city}"
-seoDescription: "Corporate gifting curation from concept to packaging for partners, clients and employees in {city}."
-faqs: [faq-08]
+seoTitle: 'Corporate gifting in {city}'
+seoDescription: >-
+  Corporate gifting curation from concept to packaging for partners, clients and
+  employees in {city}.
+faqs:
+  - faq-08
 published: true
 ---
 

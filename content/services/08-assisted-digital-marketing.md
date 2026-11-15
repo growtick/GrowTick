@@ -2,11 +2,11 @@
 number: 8
 slug: assisted-digital-marketing
 pillar: web-digital
-title: "Assisted Digital Marketing"
-hook: "Managed Instagram launch posters"
+title: Assisted Digital Marketing
+hook: Managed Instagram launch posters
 icon: sparkle
-seoTitle: "Assisted digital marketing in {city}"
-seoDescription: "Managed Instagram launch posters and assisted digital marketing in {city}."
+seoTitle: 'Assisted digital marketing in {city}'
+seoDescription: 'Managed Instagram launch posters and assisted digital marketing in {city}.'
 faqs: []
 published: true
 ---

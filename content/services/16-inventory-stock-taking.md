@@ -2,11 +2,11 @@
 number: 16
 slug: inventory-stock-taking
 pillar: tech-finance
-title: "Inventory & Stock Taking"
-hook: "Real-time stock tracking that prevents loss"
+title: Inventory & Stock Taking
+hook: Real-time stock tracking that prevents loss
 icon: box
-seoTitle: "Inventory & stock taking in {city}"
-seoDescription: "Real-time inventory tracking and stock taking that prevents loss — {city}."
+seoTitle: 'Inventory & stock taking in {city}'
+seoDescription: 'Real-time inventory tracking and stock taking that prevents loss — {city}.'
 faqs: []
 published: true
 ---

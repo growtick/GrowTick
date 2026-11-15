@@ -2,12 +2,15 @@
 number: 3
 slug: 360-business-solutions
 pillar: tech-finance
-title: "360° Business Solutions"
-hook: "One partner, one roof, fast execution"
+title: 360° Business Solutions
+hook: 'One partner, one roof, fast execution'
 icon: rocket
-seoTitle: "360° business solutions in {city}"
-seoDescription: "End-to-end business partner in {city}: training, digital, finance and automation under one roof."
-faqs: [faq-09]
+seoTitle: '360° business solutions in {city}'
+seoDescription: >-
+  End-to-end business partner in {city}: training, digital, finance and
+  automation under one roof.
+faqs:
+  - faq-09
 published: true
 ---
 

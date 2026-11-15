@@ -1,9 +1,9 @@
 ---
 id: faq-01
-order: 11
-question: "Do you offer certificates for Skill Academy courses?"
+order: 1
+question: Do you offer certificates for Skill Academy courses?
 topic: skill-academy
 published: true
 ---
 
-Yes. Every Skill Academy course gives you a certificate when you complete it.
+TODO(answer): Growtick to supply the final answer. Until then, call or WhatsApp us and we'll answer within the day.

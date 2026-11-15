@@ -2,12 +2,16 @@
 number: 1
 slug: learn-in-demand-skills
 pillar: skill-academy
-title: "Learn In-Demand Skills"
-hook: "Tally, design, web, AI and more"
+title: Learn In-Demand Skills
+hook: 'Tally, design, web, AI and more'
 icon: cap
-seoTitle: "Tally Prime course & computer classes in {city}"
-seoDescription: "Tally Prime, graphic design, web, video & AI and computer basics courses in {city}."
-faqs: [faq-01, faq-02]
+seoTitle: 'Tally Prime course & computer classes in {city}'
+seoDescription: >-
+  Tally Prime, graphic design, web, video & AI and computer basics courses in
+  {city}.
+faqs:
+  - faq-01
+  - faq-02
 published: true
 ---
 

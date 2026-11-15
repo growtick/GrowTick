@@ -2,12 +2,13 @@
 number: 9
 slug: festive-ai-media-diwali-posters
 pillar: creative-b2b
-title: "Festive AI Media & Diwali Posters"
-hook: "Custom festival videos and greetings"
+title: Festive AI Media & Diwali Posters
+hook: Custom festival videos and greetings
 icon: gift
-seoTitle: "Festive AI videos & Diwali posters in {city}"
-seoDescription: "Custom AI festival videos and Diwali posters for businesses in {city}."
-faqs: [faq-10]
+seoTitle: 'Festive AI videos & Diwali posters in {city}'
+seoDescription: 'Custom AI festival videos and Diwali posters for businesses in {city}.'
+faqs:
+  - faq-10
 published: true
 ---
 

@@ -2,12 +2,15 @@
 number: 2
 slug: next-gen-business-training
 pillar: skill-academy
-title: "Next-Gen Business Training"
-hook: "Coaching for the next generation of leaders"
+title: Next-Gen Business Training
+hook: Coaching for the next generation of leaders
 icon: bulb
-seoTitle: "Business succession & leadership training in {city}"
-seoDescription: "Tailored coaching for family-business successors and leadership readiness in {city}."
-faqs: [faq-02]
+seoTitle: 'Business succession & leadership training in {city}'
+seoDescription: >-
+  Tailored coaching for family-business successors and leadership readiness in
+  {city}.
+faqs:
+  - faq-02
 published: true
 ---
 

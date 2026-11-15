@@ -2,11 +2,13 @@
 number: 15
 slug: ai-powered-solutions
 pillar: tech-finance
-title: "AI-Powered Solutions"
-hook: "Automate daily workflows, lower operating cost"
+title: AI-Powered Solutions
+hook: 'Automate daily workflows, lower operating cost'
 icon: bulb
-seoTitle: "AI automation for business in {city}"
-seoDescription: "AI-powered solutions that automate daily workflows and lower operating costs in {city}."
+seoTitle: 'AI automation for business in {city}'
+seoDescription: >-
+  AI-powered solutions that automate daily workflows and lower operating costs
+  in {city}.
 faqs: []
 published: true
 ---
